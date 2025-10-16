@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Ride Card</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .screen { display: none; animation: fadeIn 0.7s ease-in-out; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #ff0000, #ffcc00, #00ffe5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #ffcc00;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #ddd;
+    }
+
+    .car-image {
+      width: 380px;
+      border-radius: 1rem;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.6);
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 2rem;
+    }
+
+    .button {
+      background: #ff0000;
+      color: white;
+      font-size: 1.25rem;
+      font-weight: bold;
+      padding: 0.8rem 1.8rem;
+      border: none;
+      border-radius: 9999px;
+      cursor: pointer;
+      margin: 0.5rem;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      background: #cc0000;
+    }
+
+    .button:active { transform: scale(0.95); }
+
+    .button.green { background: #10b981; }
+    .button.green:hover { background: #059669; }
+
+    .button.gray { background: #6b7280; }
+    .button.gray:hover { background: #4b5563; }
+
+    .message-box {
+      background: rgba(0,0,0,0.6);
+      border: 2px solid #ffcc00;
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    .message-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* Floating smoke effect */
+    .smoke {
+      position: fixed;
+      bottom: 0;
+      font-size: 2rem;
+      color: #ccc;
+      animation: smokeUp 6s linear forwards;
+    }
+
+    @keyframes smokeUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-100vh) scale(2); opacity: 0; }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+      .car-image { width: 250px; }
+      .button { font-size: 1rem; padding: 0.6rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Welcome Screen -->
+    <div class="screen active" id="welcome">
+      <img src="rad.jpg" alt="Sport Car" class="car-image">
+      <h1>Welcome Driver!</h1>
+      <h2>Are you ready to hit the road? 🚗💨</h2>
+      <p>Click next to start your ride 🚀</p>
+      <button class="button" onclick="showScreen('ask')">Start Engine</button>
+    </div>
+
+    <!-- Ask Screen -->
+    <div class="screen" id="ask">
+      <img src="di.jpg" alt="Car" class="car-image">
+      <h2>Do you want to hear the road's wisdom?</h2>
+      <div>
+        <button class="button green" onclick="showScreen('message')">Yes! 🏎️</button>
+        <button class="button gray" onclick="showScreen('welcome')">Back 🔙</button>
+      </div>
+    </div>
+
+    <!-- Message Screen -->
+    <div class="screen" id="message">
+      <h1>Life on the Road</h1>
+      <div class="message-box">
+        <p class="message-text">
+          Driving isn’t just about speed — it’s about the journey,  
+          the freedom of the open road, and the thrill of the ride.
+        </p>
+        <p class="message-text">
+          Every turn teaches patience, every acceleration teaches courage,  
+          and every stop reminds you to enjoy the moment.
+        </p>
+        <p class="message-text">
+          Keep moving forward — because the road never ends.
+        </p>
+      </div>
+      <button class="button" onclick="showScreen('welcome')">Ride Again 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    function showScreen(screenId) {
+      const screens = document.querySelectorAll('.screen');
+      screens.forEach(screen => screen.classList.remove('active'));
+      setTimeout(() => {
+        document.getElementById(screenId).classList.add('active');
+      }, 200);
+    }
+
+    // Floating smoke effect
+    setInterval(() => {
+      const smoke = document.createElement('div');
+      smoke.classList.add('smoke');
+      smoke.innerHTML = "💨";
+      smoke.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(smoke);
+      setTimeout(() => smoke.remove(), 6000);
+    }, 3000);
+  </script>
+</body>
+</html>
